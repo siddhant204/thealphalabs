@@ -1,36 +1,106 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The Alpha Labs Website
+
+A modern, dark-themed tech agency website built with Next.js 14, Tailwind CSS, and Framer Motion.
+
+## Tech Stack
+
+- **Framework**: Next.js 14 (App Router)
+- **Styling**: Tailwind CSS v4 with OKLCH color system
+- **Animations**: Framer Motion
+- **Blog**: MDX with gray-matter and react-markdown
+- **Icons**: Lucide React
+- **Fonts**: Outfit (display), Plus Jakarta Sans (body), JetBrains Mono (code)
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+# Install dependencies
+npm install
+
+# Run development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Build for production
+npm run build
+
+# Start production server
+npm run start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the site.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+app/
+├── layout.tsx          # Root layout with Nav/Footer
+├── page.tsx            # Home page
+├── about/              # About page
+├── blog/               # Blog listing and posts
+├── contact/            # Contact form
+├── services/           # Services page
+├── work/               # Portfolio/case studies
+├── privacy/            # Privacy policy
+├── terms/              # Terms of service
+├── sitemap.ts          # Dynamic sitemap
+├── robots.ts           # Robots.txt
+└── opengraph-image.tsx # Dynamic OG image
 
-## Learn More
+components/
+├── layout/             # Nav, Footer
+├── sections/           # Page sections (Hero, CTA, etc.)
+├── ui/                 # Reusable UI components
+└── blog/               # Blog-specific components
 
-To learn more about Next.js, take a look at the following resources:
+content/
+└── blog/               # MDX blog posts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+lib/
+├── blog.ts             # Blog utilities
+└── utils.ts            # Helper functions
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Color Palette
 
-## Deploy on Vercel
+The site uses an OKLCH color system with black and orange as the primary palette:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `--alpha-black`: Near-black base
+- `--alpha-charcoal`: Surface cards
+- `--alpha-graphite`: Elevated surfaces
+- `--alpha-orange`: Primary accent
+- `--alpha-ember`: Deep orange for gradients
+- `--alpha-flame`: Bright highlight
+- `--alpha-ink`: Body text (warm off-white)
+- `--alpha-muted`: Secondary text
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Adding Blog Posts
+
+Create MDX files in `content/blog/` with frontmatter:
+
+```mdx
+---
+title: "Your Post Title"
+description: "Brief description for SEO and previews"
+date: "2024-12-15"
+author: "The Alpha Labs"
+tags: ["Tag1", "Tag2"]
+---
+
+Your content here...
+```
+
+## Deployment
+
+The site is optimized for deployment on Vercel:
+
+```bash
+npm run build
+```
+
+Environment variables needed:
+- None required for basic functionality
+- Add email service credentials when implementing contact form backend
+
+## License
+
+Private - The Alpha Labs

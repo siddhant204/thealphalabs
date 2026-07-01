@@ -1,26 +1,162 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Alpha Labs Color System - OKLCH */
+  --alpha-black: oklch(0.08 0.01 60);
+  --alpha-charcoal: oklch(0.15 0.015 60);
+  --alpha-graphite: oklch(0.22 0.02 60);
+  --alpha-orange: oklch(0.75 0.18 45);
+  --alpha-ember: oklch(0.65 0.20 35);
+  --alpha-flame: oklch(0.85 0.15 55);
+  --alpha-ink: oklch(0.92 0.01 60);
+  --alpha-muted: oklch(0.55 0.02 60);
+  
+  /* Semantic mappings */
+  --background: var(--alpha-black);
+  --foreground: var(--alpha-ink);
+  --surface: var(--alpha-charcoal);
+  --surface-elevated: var(--alpha-graphite);
+  --accent: var(--alpha-orange);
+  --accent-dark: var(--alpha-ember);
+  --accent-light: var(--alpha-flame);
+  --text-primary: var(--alpha-ink);
+  --text-secondary: var(--alpha-muted);
+  
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  --space-4xl: 6rem;
+  --space-5xl: 8rem;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-accent: var(--accent);
+  --color-accent-dark: var(--accent-dark);
+  --color-accent-light: var(--accent-light);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  
+  --color-alpha-black: var(--alpha-black);
+  --color-alpha-charcoal: var(--alpha-charcoal);
+  --color-alpha-graphite: var(--alpha-graphite);
+  --color-alpha-orange: var(--alpha-orange);
+  --color-alpha-ember: var(--alpha-ember);
+  --color-alpha-flame: var(--alpha-flame);
+  --color-alpha-ink: var(--alpha-ink);
+  --color-alpha-muted: var(--alpha-muted);
+  
+  --font-sans: var(--font-clash);
+  --font-body: var(--font-jakarta);
+  --font-mono: var(--font-jetbrains);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body, system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* Glow effect utility */
+.glow-orange {
+  box-shadow: 
+    0 0 20px oklch(0.75 0.18 45 / 0.3),
+    0 0 40px oklch(0.75 0.18 45 / 0.15);
+}
+
+.glow-orange-subtle {
+  box-shadow: 0 0 30px oklch(0.75 0.18 45 / 0.2);
+}
+
+/* Text gradient utility */
+.text-gradient-orange {
+  background: linear-gradient(135deg, var(--alpha-flame), var(--alpha-orange), var(--alpha-ember));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Grid background pattern */
+.bg-grid {
+  background-image: 
+    linear-gradient(oklch(0.2 0.02 60 / 0.5) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0.2 0.02 60 / 0.5) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.bg-grid-fade {
+  background-image: 
+    linear-gradient(oklch(0.2 0.02 60 / 0.3) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0.2 0.02 60 / 0.3) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 50% at 50% 0%, black 70%, transparent 100%);
+}
+
+/* Selection styling */
+::selection {
+  background: oklch(0.75 0.18 45 / 0.3);
+  color: var(--alpha-ink);
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid var(--alpha-orange);
+  outline-offset: 2px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--alpha-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--alpha-graphite);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--alpha-muted);
 }
