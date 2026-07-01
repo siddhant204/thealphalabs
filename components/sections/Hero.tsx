@@ -5,7 +5,7 @@ import { motion, useScroll, useTransform, useAnimation } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
-const easeOutExpo = [0.16, 1, 0.3, 1];
+const easeOutExpo: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 function AnimatedAlpha() {
   return (
