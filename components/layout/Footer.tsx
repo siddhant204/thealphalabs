@@ -13,6 +13,7 @@ const footerLinks = {
     { href: "/services#consulting", label: "Tech Consulting" },
   ],
   company: [
+    { href: "/products", label: "Products" },
     { href: "/about", label: "About Us" },
     { href: "/work", label: "Our Work" },
     { href: "/blog", label: "Blog" },
