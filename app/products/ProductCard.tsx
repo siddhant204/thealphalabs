@@ -27,7 +27,291 @@ interface ProductCardProps {
   index: number;
 }
 
+function FleetManagerMockup() {
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
+  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [5, -5]), { stiffness: 200, damping: 20 });
+  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-5, 5]), { stiffness: 200, damping: 20 });
+
+  function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    mouseX.set(x);
+    mouseY.set(y);
+  }
+
+  function handleMouseLeave() {
+    mouseX.set(0);
+    mouseY.set(0);
+  }
+
+  return (
+    <motion.div
+      className="relative w-full aspect-[16/10] rounded-xl overflow-hidden"
+      style={{
+        perspective: 1000,
+        transformStyle: "preserve-3d",
+      }}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+    >
+      <motion.div
+        className="relative w-full h-full rounded-xl overflow-hidden"
+        style={{
+          rotateX,
+          rotateY,
+          transformStyle: "preserve-3d",
+        }}
+      >
+        {/* Fleet Manager Hero - Dark Navy Theme */}
+        <div 
+          className="relative w-full h-full rounded-xl overflow-hidden"
+          style={{ 
+            background: "linear-gradient(135deg, #0a1628 0%, #0d1f3c 50%, #0a1628 100%)",
+            boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.05)"
+          }}
+        >
+          {/* Subtle grid overlay */}
+          <div 
+            className="absolute inset-0 opacity-20"
+            style={{
+              backgroundImage: `linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)`,
+              backgroundSize: "40px 40px"
+            }}
+          />
+
+          {/* Header bar */}
+          <div className="flex items-center justify-between px-4 py-3">
+            <motion.span 
+              className="text-[10px] font-bold tracking-[0.2em] text-white/80"
+              initial={{ opacity: 0, x: -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.2, duration: 0.5, ease: easeOutExpo }}
+            >
+              FLEET MANAGER
+            </motion.span>
+            <div className="flex items-center gap-2">
+              <span className="text-[8px] text-white/50">Sign in</span>
+              <motion.span 
+                className="px-2 py-1 text-[8px] rounded text-white font-medium"
+                style={{ background: "#3b82f6" }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.3, duration: 0.4 }}
+              >
+                Sign up
+              </motion.span>
+            </div>
+          </div>
+
+          {/* Main content area */}
+          <div className="flex px-4 pt-2 pb-4 gap-4">
+            {/* Left side - Hero text */}
+            <div className="flex-1 flex flex-col justify-center">
+              <motion.span 
+                className="text-[7px] font-semibold tracking-[0.15em] mb-2"
+                style={{ color: "#60a5fa" }}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3, duration: 0.5, ease: easeOutExpo }}
+              >
+                TRANSPORT OPERATIONS
+              </motion.span>
+              
+              <motion.div 
+                className="space-y-0.5 mb-3"
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.4, duration: 0.6, ease: easeOutExpo }}
+              >
+                <div className="text-[15px] sm:text-[18px] font-black text-white leading-tight tracking-tight">
+                  EVERY RUPEE.
+                </div>
+                <div className="text-[15px] sm:text-[18px] font-black text-white leading-tight tracking-tight">
+                  EVERY ROUTE.
+                </div>
+                <div 
+                  className="text-[15px] sm:text-[18px] font-black leading-tight tracking-tight"
+                  style={{ color: "#3b82f6" }}
+                >
+                  EVERY DAY.
+                </div>
+              </motion.div>
+
+              <motion.p 
+                className="text-[7px] text-white/50 mb-3 max-w-[180px] leading-relaxed"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.5, duration: 0.5 }}
+              >
+                Fleet management software for Indian transport agencies.
+              </motion.p>
+
+              <motion.div 
+                className="flex items-center gap-2"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.6, duration: 0.5, ease: easeOutExpo }}
+              >
+                <span 
+                  className="px-3 py-1.5 text-[8px] font-semibold rounded-md text-white flex items-center gap-1"
+                  style={{ background: "#3b82f6" }}
+                >
+                  Start for free
+                  <svg className="w-2 h-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </span>
+                <span className="px-3 py-1.5 text-[8px] text-white/70 border border-white/20 rounded-md">
+                  Sign in
+                </span>
+              </motion.div>
+            </div>
+
+            {/* Right side - Dashboard Card */}
+            <motion.div 
+              className="w-[45%] flex-shrink-0"
+              initial={{ opacity: 0, x: 20, scale: 0.95 }}
+              animate={{ opacity: 1, x: 0, scale: 1 }}
+              transition={{ delay: 0.5, duration: 0.7, ease: easeOutExpo }}
+            >
+              <div 
+                className="rounded-lg p-3 h-full"
+                style={{ 
+                  background: "linear-gradient(145deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%)",
+                  border: "1px solid rgba(255,255,255,0.1)",
+                  boxShadow: "0 10px 40px -10px rgba(0,0,0,0.4)"
+                }}
+              >
+                {/* Card header */}
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-[6px] text-white/50 tracking-wide">TOTAL NET PROFIT · JUN 2026</span>
+                  <motion.svg 
+                    className="w-3 h-3" 
+                    style={{ color: "#22c55e" }}
+                    fill="none" 
+                    viewBox="0 0 24 24" 
+                    stroke="currentColor"
+                    animate={{ y: [0, -2, 0] }}
+                    transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                  </motion.svg>
+                </div>
+
+                {/* Main profit number */}
+                <motion.div 
+                  className="text-[20px] font-bold mb-2"
+                  style={{ color: "#22c55e" }}
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 0.7, duration: 0.5, ease: easeOutExpo }}
+                >
+                  ₹2,47,850
+                </motion.div>
+
+                {/* Owned Fleet & Vendor Margin */}
+                <div className="flex gap-3 mb-2">
+                  <div>
+                    <div className="text-[5px] text-white/40 mb-0.5">Owned Fleet</div>
+                    <div className="text-[10px] font-semibold" style={{ color: "#22c55e" }}>₹1,85,000</div>
+                  </div>
+                  <div>
+                    <div className="text-[5px] text-white/40 mb-0.5">Vendor Margin</div>
+                    <div className="text-[10px] font-semibold" style={{ color: "#22c55e" }}>₹62,850</div>
+                  </div>
+                </div>
+
+                {/* Dues cards */}
+                <div className="flex gap-2 mb-2">
+                  <motion.div 
+                    className="flex-1 p-1.5 rounded"
+                    style={{ background: "rgba(239, 68, 68, 0.1)", border: "1px solid rgba(239, 68, 68, 0.2)" }}
+                    initial={{ opacity: 0, y: 5 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.8, duration: 0.4 }}
+                  >
+                    <div className="text-[5px] text-white/40 mb-0.5">DRIVER DUES</div>
+                    <div className="text-[9px] font-bold" style={{ color: "#ef4444" }}>₹38,000</div>
+                    <div className="text-[5px] text-white/30">3 drivers</div>
+                  </motion.div>
+                  <motion.div 
+                    className="flex-1 p-1.5 rounded"
+                    style={{ background: "rgba(239, 68, 68, 0.1)", border: "1px solid rgba(239, 68, 68, 0.2)" }}
+                    initial={{ opacity: 0, y: 5 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.9, duration: 0.4 }}
+                  >
+                    <div className="text-[5px] text-white/40 mb-0.5">VENDOR DUES</div>
+                    <div className="text-[9px] font-bold" style={{ color: "#ef4444" }}>₹12,400</div>
+                    <div className="text-[5px] text-white/30">2 vendors</div>
+                  </motion.div>
+                </div>
+
+                {/* Action buttons */}
+                <div className="flex gap-1.5">
+                  <motion.button 
+                    className="flex-1 py-1 text-[6px] font-medium rounded text-white"
+                    style={{ background: "#14b8a6" }}
+                    whileHover={{ scale: 1.02 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    Log Trip
+                  </motion.button>
+                  <motion.button 
+                    className="flex-1 py-1 text-[6px] font-medium rounded text-white/80"
+                    style={{ background: "rgba(255,255,255,0.1)" }}
+                    whileHover={{ scale: 1.02 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    Advance
+                  </motion.button>
+                  <motion.button 
+                    className="flex-1 py-1 text-[6px] font-medium rounded text-white"
+                    style={{ background: "#f97316" }}
+                    whileHover={{ scale: 1.02 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    Service
+                  </motion.button>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Ambient glow effects */}
+          <div 
+            className="absolute top-1/4 -left-20 w-40 h-40 rounded-full blur-[60px] pointer-events-none"
+            style={{ background: "rgba(59, 130, 246, 0.15)" }}
+          />
+          <div 
+            className="absolute bottom-0 right-1/4 w-32 h-32 rounded-full blur-[50px] pointer-events-none"
+            style={{ background: "rgba(59, 130, 246, 0.1)" }}
+          />
+        </div>
+
+        {/* Outer glow on hover */}
+        <motion.div
+          className="absolute inset-0 rounded-xl pointer-events-none"
+          style={{
+            background: "linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, transparent 50%, rgba(59, 130, 246, 0.1) 100%)",
+          }}
+          initial={{ opacity: 0 }}
+          whileHover={{ opacity: 1 }}
+          transition={{ duration: 0.3 }}
+        />
+      </motion.div>
+    </motion.div>
+  );
+}
+
 function BrowserMockup({ name }: { name: string }) {
+  if (name === "Fleet Manager") {
+    return <FleetManagerMockup />;
+  }
+
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
@@ -65,9 +349,8 @@ function BrowserMockup({ name }: { name: string }) {
           transformStyle: "preserve-3d",
         }}
       >
-        {/* Browser chrome */}
+        {/* Generic browser chrome for other products */}
         <div className="relative w-full h-full bg-alpha-charcoal rounded-lg border border-alpha-graphite/50 overflow-hidden shadow-2xl">
-          {/* Title bar */}
           <div className="flex items-center gap-2 px-4 py-3 bg-alpha-graphite/30 border-b border-alpha-graphite/50">
             <div className="flex gap-1.5">
               <div className="w-3 h-3 rounded-full bg-alpha-graphite/60" />
@@ -81,9 +364,7 @@ function BrowserMockup({ name }: { name: string }) {
             </div>
           </div>
 
-          {/* Stylized dashboard content */}
           <div className="p-6 bg-alpha-black/60">
-            {/* Header mockup */}
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-3">
                 <motion.div
@@ -102,7 +383,6 @@ function BrowserMockup({ name }: { name: string }) {
               </div>
             </div>
 
-            {/* Stats cards mockup */}
             <div className="grid grid-cols-3 gap-3 mb-6">
               {[
                 { color: "from-alpha-orange/20 to-alpha-flame/10", glow: true },
@@ -123,7 +403,6 @@ function BrowserMockup({ name }: { name: string }) {
               ))}
             </div>
 
-            {/* Table mockup */}
             <div className="space-y-2">
               {[0, 1, 2].map((row) => (
                 <motion.div
@@ -143,7 +422,6 @@ function BrowserMockup({ name }: { name: string }) {
           </div>
         </div>
 
-        {/* Glow effect on hover */}
         <motion.div
           className="absolute inset-0 rounded-lg pointer-events-none"
           style={{
