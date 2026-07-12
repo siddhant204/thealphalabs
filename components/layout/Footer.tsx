@@ -62,7 +62,7 @@ const socialLinks = [
   { href: "https://github.com/thealphalabs", icon: GithubIcon, label: "GitHub" },
   { href: "https://twitter.com/thealphalabs", icon: TwitterIcon, label: "Twitter" },
   { href: "https://linkedin.com/company/thealphalabs", icon: LinkedinIcon, label: "LinkedIn" },
-  { href: "mailto:hello@thealphalabs.io", icon: MailIcon, label: "Email" },
+  { href: "mailto:support.thealphalabs@gmail.com", icon: MailIcon, label: "Email" },
 ];
 
 export function Footer() {

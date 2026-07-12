@@ -50,10 +50,10 @@ export default function PrivacyPage() {
             If you have any questions about this Privacy Policy, please contact
             us at{" "}
             <a
-              href="mailto:hello@thealphalabs.io"
+              href="mailto:support.thealphalabs@gmail.com"
               className="text-alpha-orange hover:text-alpha-flame"
             >
-              hello@thealphalabs.io
+              support.thealphalabs@gmail.com
             </a>
             .
           </p>

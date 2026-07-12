@@ -58,10 +58,10 @@ export default function TermsPage() {
           <p className="text-alpha-muted mb-4">
             If you have any questions about these Terms, please contact us at{" "}
             <a
-              href="mailto:hello@thealphalabs.io"
+              href="mailto:support.thealphalabs@gmail.com"
               className="text-alpha-orange hover:text-alpha-flame"
             >
-              hello@thealphalabs.io
+              support.thealphalabs@gmail.com
             </a>
             .
           </p>

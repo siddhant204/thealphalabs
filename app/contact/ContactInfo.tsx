@@ -7,8 +7,8 @@ const contactDetails = [
   {
     icon: Mail,
     title: "Email",
-    value: "hello@thealphalabs.io",
-    href: "mailto:hello@thealphalabs.io",
+    value: "support.thealphalabs@gmail.com",
+    href: "mailto:support.thealphalabs@gmail.com",
   },
   {
     icon: MapPin,
