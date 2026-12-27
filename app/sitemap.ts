@@ -1,8 +1,9 @@
 import { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/blog";
+import { siteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://thealphalabs.io";
+  const baseUrl = siteUrl;
 
   const posts = getAllPosts();
   const blogUrls = posts.map((post) => ({

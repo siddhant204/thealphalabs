@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
+import { ogImage, siteUrl } from "@/lib/site";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
@@ -22,30 +23,23 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "The Alpha Labs" }],
   creator: "The Alpha Labs",
-  metadataBase: new URL("https://thealphalabs.io"),
+  metadataBase: new URL(siteUrl),
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://thealphalabs.io",
+    url: siteUrl,
     siteName: "The Alpha Labs",
     title: "The Alpha Labs | Custom software. Built to scale.",
     description:
       "We build digital products, AI workflows and connected systems.",
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "The Alpha Labs",
-      },
-    ],
+    images: [ogImage],
   },
   twitter: {
     card: "summary_large_image",
     title: "The Alpha Labs | Custom software. Built to scale.",
     description:
       "We build digital products, AI workflows and connected systems.",
-    images: ["/opengraph-image"],
+    images: [ogImage],
   },
   robots: {
     index: true,
