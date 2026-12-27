@@ -17,13 +17,13 @@ interface ButtonProps extends Omit<HTMLMotionProps<"button">, "size"> {
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "bg-gradient-to-r from-alpha-ember via-alpha-orange to-alpha-flame text-alpha-black font-semibold shadow-lg hover:shadow-alpha-orange/25 hover:shadow-xl",
+    "bg-alpha-ember text-white font-semibold hover:bg-[#9d2e08]",
   secondary:
     "bg-alpha-charcoal text-alpha-ink border border-alpha-graphite hover:bg-alpha-graphite hover:border-alpha-muted",
   ghost:
     "bg-transparent text-alpha-ink hover:bg-alpha-charcoal hover:text-alpha-orange",
   outline:
-    "bg-transparent border-2 border-alpha-orange text-alpha-orange hover:bg-alpha-orange hover:text-alpha-black",
+    "bg-transparent border border-alpha-graphite text-alpha-ink hover:bg-alpha-charcoal",
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
@@ -35,7 +35,7 @@ const sizeStyles: Record<ButtonSize, string> = {
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ variant = "primary", size = "md", href, external, className, children, ...props }, ref) => {
     const baseStyles =
-      "inline-flex items-center justify-center gap-2 rounded-sm font-medium transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alpha-orange focus-visible:ring-offset-2 focus-visible:ring-offset-alpha-black disabled:opacity-50 disabled:pointer-events-none";
+      "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alpha-orange focus-visible:ring-offset-2 focus-visible:ring-offset-alpha-black disabled:opacity-50 disabled:pointer-events-none";
 
     const combinedClassName = cn(baseStyles, variants[variant], sizeStyles[size], className);
 

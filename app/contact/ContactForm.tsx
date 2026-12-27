@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Send, Loader2, CheckCircle } from "lucide-react";
+import { Send, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
 const services = [
@@ -14,7 +14,6 @@ const services = [
 ];
 
 export function ContactForm() {
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
@@ -27,7 +26,7 @@ export function ContactForm() {
   const handleChange = (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >
+    >,
   ) => {
     setFormData((prev) => ({
       ...prev,
@@ -35,16 +34,12 @@ export function ContactForm() {
     }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
-
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-
-    setIsSubmitting(false);
     setIsSubmitted(true);
   };
+  const draft = `Hi The Alpha Labs,\n\nI’d like a free project review.\n\n${formData.service || "Project review"}\n${formData.message}\n\n${formData.name}\n${formData.email}\n${formData.company}`;
+  const emailUrl = `mailto:support.thealphalabs@gmail.com?subject=${encodeURIComponent("Free project review")}&body=${encodeURIComponent(draft)}`;
 
   if (isSubmitted) {
     return (
@@ -57,25 +52,24 @@ export function ContactForm() {
           <CheckCircle className="w-8 h-8 text-alpha-orange" />
         </div>
         <h3 className="text-2xl font-semibold text-alpha-ink mb-3">
-          Message Sent!
+          Your project brief is ready.
         </h3>
         <p className="text-alpha-muted mb-6">
-          Thanks for reaching out. We&apos;ll get back to you within 24 hours.
+          Review your brief and send it from your email app.
         </p>
+        <pre className="text-left whitespace-pre-wrap break-words bg-white border border-alpha-graphite p-4 rounded-lg mb-5">
+          {draft}
+        </pre>
+        <a className="studio-button primary" href={emailUrl}>
+          Open email app
+        </a>
         <Button
           onClick={() => {
             setIsSubmitted(false);
-            setFormData({
-              name: "",
-              email: "",
-              company: "",
-              service: "",
-              message: "",
-            });
           }}
           variant="ghost"
         >
-          Send Another Message
+          Edit details
         </Button>
       </motion.div>
     );
@@ -196,21 +190,13 @@ export function ContactForm() {
         type="submit"
         variant="primary"
         size="lg"
-        disabled={isSubmitting}
         className="w-full sm:w-auto"
       >
-        {isSubmitting ? (
-          <>
-            <Loader2 className="w-5 h-5 animate-spin" />
-            Sending...
-          </>
-        ) : (
-          <>
-            Send Message
-            <Send className="w-5 h-5" />
-          </>
-        )}
+        Prepare email draft <Send className="w-5 h-5" />
       </Button>
+      <p className="text-sm text-alpha-muted">
+        Your draft stays on this device until you send it from your email app.
+      </p>
     </motion.form>
   );
 }

@@ -1,35 +1,16 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, JetBrains_Mono, Outfit } from "next/font/google";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
+import { SmoothScroll } from "@/components/layout/SmoothScroll";
+import "lenis/dist/lenis.css";
 import "./globals.css";
-
-const outfit = Outfit({
-  subsets: ["latin"],
-  variable: "--font-clash",
-  display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-jakarta",
-  display: "swap",
-});
-
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: {
-    default: "The Alpha Labs | Precision-Engineered Technology",
+    default: "The Alpha Labs | Custom software. Built to scale.",
     template: "%s | The Alpha Labs",
   },
-  description:
-    "We build exceptional software, automate your workflows, and engineer AI solutions. Full-stack development, CRM automation, and tech consulting for ambitious businesses.",
+  description: "We build digital products, AI workflows and connected systems.",
   keywords: [
     "software development",
     "tech consulting",
@@ -47,12 +28,12 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://thealphalabs.io",
     siteName: "The Alpha Labs",
-    title: "The Alpha Labs | Precision-Engineered Technology",
+    title: "The Alpha Labs | Custom software. Built to scale.",
     description:
-      "We build exceptional software, automate your workflows, and engineer AI solutions.",
+      "We build digital products, AI workflows and connected systems.",
     images: [
       {
-        url: "/og-image.png",
+        url: "/opengraph-image",
         width: 1200,
         height: 630,
         alt: "The Alpha Labs",
@@ -61,10 +42,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "The Alpha Labs | Precision-Engineered Technology",
+    title: "The Alpha Labs | Custom software. Built to scale.",
     description:
-      "We build exceptional software, automate your workflows, and engineer AI solutions.",
-    images: ["/og-image.png"],
+      "We build digital products, AI workflows and connected systems.",
+    images: ["/opengraph-image"],
   },
   robots: {
     index: true,
@@ -78,13 +59,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${outfit.variable} ${jakarta.variable} ${jetbrains.variable}`}
-    >
+    <html lang="en" data-scroll-behavior="smooth">
       <body className="min-h-screen bg-background text-foreground antialiased flex flex-col">
+        <SmoothScroll />
         <Nav />
-        <main className="flex-1">{children}</main>
+        <main id="main-content" className="flex-1">
+          {children}
+        </main>
         <Footer />
       </body>
     </html>

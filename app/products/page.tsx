@@ -3,7 +3,7 @@ import { ProductsHero } from "./ProductsHero";
 import { ProductShowcase } from "./ProductShowcase";
 
 export const metadata: Metadata = {
-  title: "Products | The Alpha Labs",
+  title: "Products",
   description: "Explore the products built by The Alpha Labs. From Fleet Manager to custom solutions, we build tools that solve real problems for real businesses.",
   openGraph: {
     title: "Products | The Alpha Labs",
@@ -22,9 +22,9 @@ export const metadata: Metadata = {
 
 export default function ProductsPage() {
   return (
-    <main className="bg-alpha-black">
+    <div className="bg-alpha-black">
       <ProductsHero />
       <ProductShowcase />
-    </main>
+    </div>
   );
 }

@@ -10,17 +10,15 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <section className="pt-32 pb-24 sm:pt-40 sm:pb-32 bg-alpha-black min-h-screen">
+    <section className="pt-16 pb-24 sm:pt-24 sm:pb-32 bg-alpha-black min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-2xl mb-16">
           <h1 className="text-4xl sm:text-5xl font-bold text-alpha-ink mb-6">
-            Let&apos;s Build Something{" "}
-            <span className="text-alpha-orange">Together</span>
+            Get a free project review<span className="text-alpha-orange">.</span>
           </h1>
           <p className="text-lg text-alpha-muted">
-            Have a project in mind? We&apos;d love to hear about it. Fill out the
-            form below and we&apos;ll get back to you within 24 hours.
+            Tell us what you would like to build or improve. Prepare a brief for an initial conversation.
           </p>
         </div>
 

@@ -69,15 +69,14 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-alpha-black border-t border-alpha-graphite/50">
+    <footer className="studio-footer border-t border-alpha-graphite/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-8">
           {/* Brand Column */}
           <div className="lg:col-span-2">
             <Logo size="md" />
             <p className="mt-4 text-alpha-muted max-w-sm leading-relaxed">
-              Precision-engineered technology for ambitious businesses. We build software
-              that performs, automate workflows that scale, and deliver AI that transforms.
+              We build digital products, AI workflows and connected systems.
             </p>
             <div className="flex gap-4 mt-6">
               {socialLinks.map((social) => (

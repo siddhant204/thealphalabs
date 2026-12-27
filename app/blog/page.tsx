@@ -12,7 +12,7 @@ export default function BlogPage() {
   const posts = getAllPosts();
 
   return (
-    <section className="pt-32 pb-24 sm:pt-40 sm:pb-32 bg-alpha-black min-h-screen">
+    <section className="pt-16 pb-24 sm:pt-24 sm:pb-32 bg-alpha-black min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-2xl mb-16">
