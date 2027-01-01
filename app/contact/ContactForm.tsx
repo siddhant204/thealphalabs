@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { Send, CheckCircle } from "lucide-react";
+import { Send, CheckCircle, LoaderCircle } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
 const services = [
@@ -14,16 +14,27 @@ const services = [
   "Other",
 ];
 
-export function ContactForm({ isPilot }: { isPilot: boolean }) {
+type Status = "idle" | "sending" | "sent" | "error" | "draft";
+
+export function ContactForm({
+  isPilot,
+  accessKey,
+}: {
+  isPilot: boolean;
+  accessKey?: string;
+}) {
   const [copyLabel, setCopyLabel] = useState("Copy draft");
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const [formData, setFormData] = useState({
+  const [status, setStatus] = useState<Status>("idle");
+  const inFlight = useRef(false);
+  const sending = status === "sending";
+  const initialValues = {
     name: "",
     email: "",
     company: "",
     service: isPilot ? "14-day AI pilot" : "",
     message: "",
-  });
+  };
+  const [formData, setFormData] = useState(initialValues);
 
   const handleChange = (
     e: React.ChangeEvent<
@@ -39,15 +50,78 @@ export function ContactForm({ isPilot }: { isPilot: boolean }) {
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const showDraft = () => {
     setCopyLabel("Copy draft");
-    setIsSubmitted(true);
+    setStatus("draft");
   };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (inFlight.current || new FormData(e.currentTarget).has("botcheck")) return;
+    if (!accessKey) return showDraft();
+
+    inFlight.current = true;
+    setStatus("sending");
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 15000);
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: "The Alpha Labs | New workflow review request",
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          company: formData.company.trim(),
+          service: formData.service || "Workflow review",
+          message: formData.message.trim(),
+        }),
+        signal: controller.signal,
+        redirect: "error",
+      });
+      if (!response.ok || (await response.json())?.success !== true) {
+        setStatus("error");
+        return;
+      }
+      setFormData(initialValues);
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    } finally {
+      inFlight.current = false;
+      window.clearTimeout(timer);
+    }
+  };
+
+  if (status === "sent") {
+    return (
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        className="p-4 sm:p-8 rounded-sm bg-alpha-charcoal border border-alpha-graphite text-center"
+      >
+        <CheckCircle aria-hidden className="mx-auto mb-6 h-12 w-12 text-alpha-orange" />
+        <h3
+          tabIndex={-1}
+          ref={(heading) => heading?.focus()}
+          className="text-2xl font-semibold text-alpha-ink mb-3 scroll-mt-28"
+        >
+          Your request was sent.
+        </h3>
+        <p className="text-alpha-muted mb-6">
+          We’ll email you within one business day to arrange your free 20-minute review.
+        </p>
+        <Button variant="ghost" onClick={() => setStatus("idle")}>
+          Send another request
+        </Button>
+      </motion.div>
+    );
+  }
   const draft = `Hi The Alpha Labs,\n\nCould we arrange a free 20-minute workflow review?\n\n${formData.service || "Project review"}\n${formData.message}\n\n${formData.name}\n${formData.email}\n${formData.company}`;
   const emailUrl = `mailto:support.thealphalabs@gmail.com?subject=${encodeURIComponent("Free project review")}&body=${encodeURIComponent(draft)}`;
 
-  if (isSubmitted) {
+  if (status === "draft") {
     return (
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
@@ -84,7 +158,7 @@ export function ContactForm({ isPilot }: { isPilot: boolean }) {
         </Button>
         <Button
           onClick={() => {
-            setIsSubmitted(false);
+            setStatus("idle");
           }}
           variant="ghost"
         >
@@ -99,8 +173,11 @@ export function ContactForm({ isPilot }: { isPilot: boolean }) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       onSubmit={handleSubmit}
+      method="post"
+      aria-busy={sending}
       className="space-y-6"
     >
+      <input type="checkbox" name="botcheck" hidden tabIndex={-1} autoComplete="off" />
       {/* Name & Email */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div>
@@ -114,6 +191,8 @@ export function ContactForm({ isPilot }: { isPilot: boolean }) {
             type="text"
             id="name"
             name="name"
+            disabled={sending}
+            autoComplete="name"
             maxLength={80}
             pattern=".*\S.*"
             required
@@ -134,6 +213,9 @@ export function ContactForm({ isPilot }: { isPilot: boolean }) {
             type="email"
             id="email"
             name="email"
+            disabled={sending}
+            autoComplete="email"
+            maxLength={254}
             required
             value={formData.email}
             onChange={handleChange}
@@ -156,6 +238,8 @@ export function ContactForm({ isPilot }: { isPilot: boolean }) {
             type="text"
             id="company"
             name="company"
+            disabled={sending}
+            autoComplete="organization"
             maxLength={100}
             value={formData.company}
             onChange={handleChange}
@@ -173,6 +257,7 @@ export function ContactForm({ isPilot }: { isPilot: boolean }) {
           <select
             id="service"
             name="service"
+            disabled={sending}
             value={formData.service}
             onChange={handleChange}
             className="w-full px-4 py-3 rounded-sm bg-alpha-charcoal border border-alpha-graphite text-alpha-ink focus:outline-none focus:border-alpha-orange transition-colors cursor-pointer"
@@ -198,6 +283,7 @@ export function ContactForm({ isPilot }: { isPilot: boolean }) {
         <textarea
           id="message"
           name="message"
+          disabled={sending}
           required
           rows={5}
           maxLength={700}
@@ -209,16 +295,36 @@ export function ContactForm({ isPilot }: { isPilot: boolean }) {
       </div>
 
       <p className="text-sm text-alpha-muted">Leave out client names, passwords and confidential data.</p>
+      {status === "error" && (
+        <div role="alert" className="rounded-lg border border-alpha-ember p-4 text-alpha-ink">
+          We couldn’t confirm your request. Your details are still here. Try again or{" "}
+          <button type="button" className="underline" onClick={showDraft}>
+            prepare an email instead
+          </button>.
+        </div>
+      )}
       <Button
         type="submit"
+        disabled={sending}
         variant="primary"
         size="lg"
         className="w-full sm:w-auto"
       >
-        Prepare email draft <Send className="w-5 h-5" />
+        {sending ? (
+          <>Sending… <LoaderCircle aria-hidden className="h-5 w-5 motion-safe:animate-spin" /></>
+        ) : (
+          <>
+            {accessKey ? "Request a workflow review" : "Prepare email draft"}
+            <Send aria-hidden className="w-5 h-5 shrink-0" />
+          </>
+        )}
       </Button>
       <p className="text-sm text-alpha-muted">
-        Your draft stays on this device until you send it from your email app.
+        {accessKey ? (
+          <>We’ll use your details to arrange the review. <a className="underline" href="/privacy">Privacy policy</a></>
+        ) : (
+          "Your draft stays on this device until you send it from your email app."
+        )}
       </p>
     </motion.form>
   );

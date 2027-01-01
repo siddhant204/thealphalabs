@@ -13,7 +13,7 @@ export default function PrivacyPage() {
         
         <div className="prose prose-invert max-w-none">
           <p className="text-alpha-muted mb-6">
-            Last updated: December 2024
+            Last updated 2 January 2027
           </p>
 
           <h2 className="text-2xl font-semibold text-alpha-ink mt-8 mb-4">
@@ -23,6 +23,14 @@ export default function PrivacyPage() {
             We collect information you provide directly to us, such as when you
             fill out a contact form, subscribe to our newsletter, or communicate
             with us via email.
+          </p>
+          <p className="text-alpha-muted mb-4">
+            When you submit a workflow review request directly on this site,
+            Web3Forms processes and stores the details you enter and forwards
+            them to our inbox. It may also record your IP address, browser
+            information, submission time and referring page. If you choose
+            to prepare an email draft instead, the draft stays on your device
+            until you send it through your email app.
           </p>
 
           <h2 className="text-2xl font-semibold text-alpha-ink mt-8 mb-4">

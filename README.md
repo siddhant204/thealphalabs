@@ -97,9 +97,17 @@ The site is optimized for deployment on Vercel:
 npm run build
 ```
 
-Environment variables needed:
-- None required for basic functionality
-- Add email service credentials when implementing contact form backend
+### Contact form
+
+Create a Web3Forms form for the support inbox and verify the recipient.
+Set `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` to its public form access key in
+Vercel and redeploy. For local development use `.env.local` and restart Next.js.
+This value is visible to visitors. Never use a secret API token here.
+
+Without a key, the form prepares an email draft. With a key, verify a
+clearly labelled test request from `/contact?topic=pilot` reaches the
+support inbox with the correct reply address and service. If the provider
+cannot confirm submission, visitors can retry or use the draft option.
 
 ## License
 
