@@ -25,22 +25,21 @@ export function HeroStudio() {
   return (
     <section className="studio-wrap studio-hero">
       <div className="studio-intro">
-        <p className="studio-kicker">Software engineering studio</p>
+        <p className="studio-kicker">AI consulting &amp; development</p>
         <h1>
-          Custom software.
-          <br />
-          Built to scale<span>.</span>
+          More business<span>.</span> Less busywork<span>.</span>
         </h1>
         <p className="studio-lead">
-          We build digital products, AI workflows and connected systems.
+          We build AI workflows and custom software that keep your records
+          in sync, from inbox to CRM.
         </p>
         <div className="studio-actions">
           <Link href="/contact" className="studio-button primary">
-            Get a free project review
+            Get a free review
           </Link>
           <Link href="#demo" className="studio-button outline">
             <Play size={16} fill="currentColor" />
-            Try live demo
+            Try the demo
           </Link>
         </div>
       </div>
@@ -322,12 +321,14 @@ export function WorkflowDemo() {
           <div>
             <p className="studio-kicker">Interactive demo</p>
             <h2>
-              From inbox to CRM<span>.</span>
+              Let AI catch the change<span>.</span>
+              <br />
+              You decide<span>.</span>
             </h2>
           </div>
           <p>
-            A creator agency gets a change from a brand. Choose a message, check
-            the suggested action and decide what goes into the campaign tracker.
+            Take the manager’s seat at a creator agency. Choose an email, check the
+            suggested action and decide what goes into the campaign tracker.
           </p>
         </div>
         <div className="demo-window">
@@ -422,10 +423,10 @@ export function WorkflowDemo() {
         </div>
         <div className="demo-pilot">
           <div>
-            <h3>Have a workflow like this?</h3>
-            <p>Let’s explore one process with your own tools.</p>
+            <h3>What does your team double-check by hand?</h3>
+            <p>Test one workflow with your own tools in a paid 14-day pilot.</p>
           </div>
-          <Link href="/contact" className="studio-button primary">
+          <Link href="/contact?topic=pilot" className="studio-button primary">
             Discuss a pilot
           </Link>
         </div>

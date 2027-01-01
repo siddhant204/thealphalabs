@@ -7,13 +7,12 @@ import { Logo } from "@/components/ui/Logo";
 
 const footerLinks = {
   services: [
-    { href: "/services#development", label: "Full-Stack Development" },
+    { href: "/services#development", label: "Custom software" },
     { href: "/services#automation", label: "CRM & Automation" },
-    { href: "/services#ai", label: "AI/ML Solutions" },
-    { href: "/services#consulting", label: "Tech Consulting" },
+    { href: "/services#ai", label: "AI implementation" },
+    { href: "/services#consulting", label: "AI consulting" },
   ],
   company: [
-    { href: "/products", label: "Products" },
     { href: "/about", label: "About Us" },
     { href: "/work", label: "Our Work" },
     { href: "/blog", label: "Blog" },
@@ -76,7 +75,7 @@ export function Footer() {
           <div className="lg:col-span-2">
             <Logo size="md" />
             <p className="mt-4 text-alpha-muted max-w-sm leading-relaxed">
-              We build digital products, AI workflows and connected systems.
+              We help growing teams automate repetitive work with AI, connect their tools and build custom software.
             </p>
             <div className="flex gap-4 mt-6">
               {socialLinks.map((social) => (
@@ -132,9 +131,9 @@ export function Footer() {
 
           {/* CTA Column */}
           <div>
-            <h3 className="text-alpha-ink font-semibold mb-4">Ready to build?</h3>
+            <h3 className="text-alpha-ink font-semibold mb-4">Where do we start?</h3>
             <p className="text-alpha-muted text-sm mb-4">
-              Let&apos;s discuss your next project.
+              Bring one recurring task to a free 20-minute review.
             </p>
             <Link
               href="/contact"

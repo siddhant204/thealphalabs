@@ -4,12 +4,12 @@ export function CTA() {
     <section className="studio-closeout">
       <div className="studio-wrap closeout-inner">
         <h2>
-          What would you
+          What did you have
           <br />
-          like to build<span>?</span>
+          to enter twice<span>?</span>
         </h2>
         <Link href="/contact" className="studio-button primary">
-          Get a free project review
+          Get a free 20-minute review
         </Link>
       </div>
     </section>

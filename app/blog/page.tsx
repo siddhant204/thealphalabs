@@ -20,8 +20,7 @@ export default function BlogPage() {
             Blog
           </h1>
           <p className="text-lg text-alpha-muted">
-            Thoughts on building software, automating workflows, and leveraging
-            technology for business growth.
+            Practical guides to finding repetitive work, testing AI and measuring the difference.
           </p>
         </div>
 

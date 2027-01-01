@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
-export const alt = "The Alpha Labs — Custom software. Built to scale.";
+export const alt = "The Alpha Labs — More business. Less busywork.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -69,7 +69,7 @@ export default async function Image() {
           }}
         >
           <div style={{ width: 12, height: 12, background: "#ff501c" }} />
-          SOFTWARE ENGINEERING STUDIO
+          AI CONSULTING &amp; DEVELOPMENT
         </div>
         <div
           style={{
@@ -77,15 +77,17 @@ export default async function Image() {
             flexDirection: "column",
             marginTop: 24,
             marginLeft: -4,
-            fontSize: 74,
+            fontSize: 66,
             fontWeight: 700,
-            letterSpacing: "-0.065em",
-            lineHeight: 1.03,
+            letterSpacing: "-0.038em",
+            lineHeight: 1.15,
           }}
         >
-          <div style={{ display: "flex" }}>Custom software.</div>
           <div style={{ display: "flex" }}>
-            Built to scale<span style={{ color: "#ff501c" }}>.</span>
+            More business<span style={{ color: "#ff501c" }}>.</span>
+          </div>
+          <div style={{ display: "flex" }}>
+            Less busywork<span style={{ color: "#ff501c" }}>.</span>
           </div>
         </div>
         <div
@@ -99,8 +101,8 @@ export default async function Image() {
             color: "#565855",
           }}
         >
-          <div>Digital products, AI workflows</div>
-          <div>and connected systems.</div>
+          <div>AI workflows and custom software</div>
+          <div>for growing teams.</div>
         </div>
       </div>
     </div>,

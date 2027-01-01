@@ -3,8 +3,8 @@ export function ServicesHero() {
   return (
     <StudioPageHero
       label="Services"
-      title="What we build"
-      description="We design and engineer digital products, automate workflows and connect the systems your business depends on."
+      title="Start with the task you repeat"
+      description="We’ll help you decide whether to change the process, connect your tools or build software around the way your team works."
     />
   );
 }

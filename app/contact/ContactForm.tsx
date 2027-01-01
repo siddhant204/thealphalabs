@@ -6,20 +6,22 @@ import { Send, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
 const services = [
-  "Full-Stack Development",
-  "CRM & Automation",
-  "AI/ML Solutions",
-  "Tech Consulting",
+  "AI consulting",
+  "14-day AI pilot",
+  "AI implementation",
+  "CRM & automation",
+  "Custom software development",
   "Other",
 ];
 
-export function ContactForm() {
+export function ContactForm({ isPilot }: { isPilot: boolean }) {
+  const [copyLabel, setCopyLabel] = useState("Copy draft");
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     company: "",
-    service: "",
+    service: isPilot ? "14-day AI pilot" : "",
     message: "",
   });
 
@@ -28,6 +30,9 @@ export function ContactForm() {
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
     >,
   ) => {
+    if (e.target.name === "message") {
+      e.target.setCustomValidity(e.target.value.trim() ? "" : "Please describe one task.");
+    }
     setFormData((prev) => ({
       ...prev,
       [e.target.name]: e.target.value,
@@ -36,9 +41,10 @@ export function ContactForm() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setCopyLabel("Copy draft");
     setIsSubmitted(true);
   };
-  const draft = `Hi The Alpha Labs,\n\nI’d like a free project review.\n\n${formData.service || "Project review"}\n${formData.message}\n\n${formData.name}\n${formData.email}\n${formData.company}`;
+  const draft = `Hi The Alpha Labs,\n\nCould we arrange a free 20-minute workflow review?\n\n${formData.service || "Project review"}\n${formData.message}\n\n${formData.name}\n${formData.email}\n${formData.company}`;
   const emailUrl = `mailto:support.thealphalabs@gmail.com?subject=${encodeURIComponent("Free project review")}&body=${encodeURIComponent(draft)}`;
 
   if (isSubmitted) {
@@ -46,16 +52,16 @@ export function ContactForm() {
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="p-8 rounded-sm bg-alpha-charcoal border border-alpha-graphite text-center"
+        className="p-4 sm:p-8 [overflow-wrap:anywhere] rounded-sm bg-alpha-charcoal border border-alpha-graphite text-center"
       >
         <div className="w-16 h-16 mx-auto rounded-full bg-alpha-orange/20 flex items-center justify-center mb-6">
           <CheckCircle className="w-8 h-8 text-alpha-orange" />
         </div>
         <h3 className="text-2xl font-semibold text-alpha-ink mb-3">
-          Your project brief is ready.
+          Your draft is ready.
         </h3>
         <p className="text-alpha-muted mb-6">
-          Review your brief and send it from your email app.
+          Nothing has been sent yet. Send this to support.thealphalabs@gmail.com to request your review.
         </p>
         <pre className="text-left whitespace-pre-wrap break-words bg-white border border-alpha-graphite p-4 rounded-lg mb-5">
           {draft}
@@ -63,6 +69,19 @@ export function ContactForm() {
         <a className="studio-button primary" href={emailUrl}>
           Open email app
         </a>
+        <Button
+          variant="ghost"
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(draft);
+              setCopyLabel("Copied");
+            } catch {
+              setCopyLabel("Select the text above to copy");
+            }
+          }}
+        >
+          <span aria-live="polite">{copyLabel}</span>
+        </Button>
         <Button
           onClick={() => {
             setIsSubmitted(false);
@@ -83,7 +102,7 @@ export function ContactForm() {
       className="space-y-6"
     >
       {/* Name & Email */}
-      <div className="grid sm:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div>
           <label
             htmlFor="name"
@@ -95,6 +114,8 @@ export function ContactForm() {
             type="text"
             id="name"
             name="name"
+            maxLength={80}
+            pattern=".*\S.*"
             required
             value={formData.name}
             onChange={handleChange}
@@ -123,7 +144,7 @@ export function ContactForm() {
       </div>
 
       {/* Company & Service */}
-      <div className="grid sm:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div>
           <label
             htmlFor="company"
@@ -135,6 +156,7 @@ export function ContactForm() {
             type="text"
             id="company"
             name="company"
+            maxLength={100}
             value={formData.company}
             onChange={handleChange}
             className="w-full px-4 py-3 rounded-sm bg-alpha-charcoal border border-alpha-graphite text-alpha-ink placeholder:text-alpha-muted focus:outline-none focus:border-alpha-orange transition-colors"
@@ -153,7 +175,7 @@ export function ContactForm() {
             name="service"
             value={formData.service}
             onChange={handleChange}
-            className="w-full px-4 py-3 rounded-sm bg-alpha-charcoal border border-alpha-graphite text-alpha-ink focus:outline-none focus:border-alpha-orange transition-colors appearance-none cursor-pointer"
+            className="w-full px-4 py-3 rounded-sm bg-alpha-charcoal border border-alpha-graphite text-alpha-ink focus:outline-none focus:border-alpha-orange transition-colors cursor-pointer"
           >
             <option value="">Select a service...</option>
             {services.map((service) => (
@@ -171,21 +193,22 @@ export function ContactForm() {
           htmlFor="message"
           className="block text-sm font-medium text-alpha-ink mb-2"
         >
-          Message <span className="text-alpha-orange">*</span>
+          What happens today? <span className="text-alpha-orange">*</span>
         </label>
         <textarea
           id="message"
           name="message"
           required
-          rows={6}
+          rows={5}
+          maxLength={700}
           value={formData.message}
           onChange={handleChange}
           className="w-full px-4 py-3 rounded-sm bg-alpha-charcoal border border-alpha-graphite text-alpha-ink placeholder:text-alpha-muted focus:outline-none focus:border-alpha-orange transition-colors resize-none"
-          placeholder="Tell us about your project, goals, and timeline..."
+          placeholder="Every Friday we copy updates from three inboxes into one report…"
         />
       </div>
 
-      {/* Submit Button */}
+      <p className="text-sm text-alpha-muted">Leave out client names, passwords and confidential data.</p>
       <Button
         type="submit"
         variant="primary"

@@ -7,7 +7,7 @@ import { CTA } from "@/components/sections/CTA";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Learn about The Alpha Labs — our mission, values, and the technology stack that powers the solutions we build.",
+    "How our team decides where AI can help, what needs human review and how to measure the result.",
 };
 
 export default function AboutPage() {

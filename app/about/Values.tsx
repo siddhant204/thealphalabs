@@ -6,27 +6,27 @@ import { Target, Zap, Shield, Users } from "lucide-react";
 const values = [
   {
     icon: Target,
-    title: "Precision",
+    title: "Trace the problem",
     description:
-      "Every detail matters. We approach each project with meticulous attention, ensuring nothing is left to chance.",
+      "Follow one request across the tools and people involved. Look for the point where the same work happens twice.",
   },
   {
     icon: Zap,
-    title: "Velocity",
+    title: "Start small",
     description:
-      "Speed without sacrifice. We deliver quickly while maintaining the highest standards of quality.",
+      "Test one change with the people doing the work before extending it to another team.",
   },
   {
     icon: Shield,
-    title: "Reliability",
+    title: "Keep people in control",
     description:
-      "We build systems that work — and keep working. Uptime, security, and stability are non-negotiable.",
+      "When AI suggests an update, show the source so a reviewer can check and correct it.",
   },
   {
     icon: Users,
-    title: "Partnership",
+    title: "Count the rework",
     description:
-      "We're not just vendors; we're partners in your success. Your wins are our wins.",
+      "Measure review time and corrections too. A faster first draft can still create a longer day.",
   },
 ];
 
@@ -64,11 +64,10 @@ export function Values() {
           className="text-center mb-16"
         >
           <h2 className="text-3xl sm:text-4xl font-bold text-alpha-ink mb-4">
-            Our Values
+            How we make decisions
           </h2>
           <p className="text-alpha-muted max-w-2xl mx-auto">
-            The principles that guide everything we do — from how we write code
-            to how we work with clients.
+            A missed deadline tells us more than a process chart. We start by asking what happened the last time a handoff went wrong.
           </p>
         </motion.div>
 

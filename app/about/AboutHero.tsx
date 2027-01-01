@@ -3,8 +3,8 @@ export function AboutHero() {
   return (
     <StudioPageHero
       label="About us"
-      title="Engineering with purpose"
-      description="The Alpha Labs is a software engineering studio focused on practical digital products, AI workflows and connected systems."
+      title="We start with the person doing the work"
+      description="The Alpha Labs is an AI consulting and software engineering team. We help growing businesses spend less time moving information between tools."
     />
   );
 }

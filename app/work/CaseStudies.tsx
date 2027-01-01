@@ -1,4 +1,4 @@
-import { FleetPreview } from "@/components/sections/FleetPreview";
+import { TripCalculator } from "./TripCalculator";
 import Link from "next/link";
 const capabilities = [
   [
@@ -20,20 +20,33 @@ const capabilities = [
 export function CaseStudies() {
   return (
     <section className="studio-wrap studio-section">
-      <article className="studio-feature">
+      <article className="studio-split mb-20">
         <div>
-          <p className="studio-kicker">Featured product</p>
+          <p className="studio-kicker">Creator operations · Simulation</p>
+          <h2>Which date is right<span>?</span></h2>
+        </div>
+        <div>
+          <p className="studio-lead">The brief says 14 March. The brand’s latest email says 18 March.</p>
+          <p className="studio-muted mt-4">
+            Our demo pairs the original request with the suggested update.
+            Check the source, approve a date or catch a duplicate before it
+            becomes another task. All three examples use fictional messages.
+          </p>
+          <Link href="/#demo" className="studio-button outline mt-6">Try the demo</Link>
+        </div>
+      </article>
+      <article id="fleet" className="studio-feature scroll-mt-24">
+        <div>
+          <p className="studio-kicker">Transport operations</p>
           <h2>
             Fleet Manager<span>.</span>
           </h2>
           <p>
-            Fleet management software for Indian transport agencies, with driver
-            advances, vehicle profits and vendor margin tracking.
+            Fleet Manager helps Indian transport agencies track driver advances,
+            vehicle profits and vendor margins. Change the fuel bill or freight
+            charge to see what remains after the costs shown in this example.
           </p>
           <div className="studio-actions">
-            <Link href="/products" className="studio-button dark">
-              Explore product
-            </Link>
             <a
               href="https://fleetmanager.thealphalabs.io"
               target="_blank"
@@ -44,7 +57,7 @@ export function CaseStudies() {
             </a>
           </div>
         </div>
-        <FleetPreview />
+        <TripCalculator />
       </article>
       <div className="studio-split studio-section">
         <div>

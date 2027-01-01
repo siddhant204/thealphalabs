@@ -6,7 +6,7 @@ import { CTA } from "@/components/sections/CTA";
 export const metadata: Metadata = {
   title: "Our Work",
   description:
-    "Explore our products and capabilities in software engineering, workflow automation and AI.",
+    "Try a campaign workflow and calculate the costs of a sample trip with Fleet Manager.",
 };
 
 export default function WorkPage() {

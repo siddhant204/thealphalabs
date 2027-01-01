@@ -7,5 +7,5 @@ export const ogImage = {
   url: "/opengraph-image",
   width: 1200,
   height: 630,
-  alt: "The Alpha Labs — Custom software. Built to scale.",
+  alt: "The Alpha Labs — More business. Less busywork.",
 };

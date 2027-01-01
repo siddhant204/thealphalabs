@@ -22,42 +22,79 @@ import {
 
 const services = [
   {
-    id: "development",
-    icon: Code2,
-    title: "Full-Stack Development",
+    id: "consulting",
+    icon: Lightbulb,
+    title: "AI consulting",
     description:
-      "We build robust, scalable applications using modern frameworks and best practices. From initial concept to deployment, we handle every layer of your stack.",
+      "Where does your team lose time? We trace a recent request from start to finish, estimate the cost of rework and recommend the smallest change worth testing.",
     features: [
       {
-        icon: Server,
-        title: "Web Applications",
-        description: "React, Next.js, Vue — responsive, performant web apps",
-      },
-      {
-        icon: Smartphone,
-        title: "Mobile Development",
-        description: "React Native and native iOS/Android solutions",
-      },
-      {
-        icon: Database,
-        title: "Backend & APIs",
-        description: "Node.js, Python, PostgreSQL — secure, scalable backends",
+        icon: Shield,
+        title: "Workflow review",
+        description: "Map the systems and handoffs behind one recurring task",
       },
       {
         icon: GitBranch,
-        title: "DevOps & CI/CD",
-        description: "Automated deployments, monitoring, and infrastructure",
+        title: "Cost comparison",
+        description: "Compare a rule, an existing tool and an AI-assisted approach",
+      },
+      {
+        icon: Users,
+        title: "Decision ownership",
+        description: "Agree on who reviews exceptions and approves changes",
+      },
+      {
+        icon: LineChart,
+        title: "Pilot design",
+        description: "Choose a measurable result and define a test",
       },
     ],
     techStack: [
-      "React",
-      "Next.js",
-      "TypeScript",
-      "Node.js",
+      "Architecture",
+      "Cloud Strategy",
+      "Security",
+      "Performance",
+      "Scalability",
+      "Best Practices",
+    ],
+  },
+  {
+    id: "ai",
+    icon: Brain,
+    title: "AI implementation",
+    description:
+      "When instructions arrive in long email threads, AI can identify what changed and suggest a task update. In a paid 14-day pilot, we connect one source to one tracker and give one reviewer the final say.",
+    features: [
+      {
+        icon: Bot,
+        title: "Message interpretation",
+        description: "Extract dates, names and requests from messy inputs",
+      },
+      {
+        icon: LineChart,
+        title: "Pilot measurement",
+        description: "Compare handling time and corrections before and after",
+      },
+      {
+        icon: Zap,
+        title: "AI Integration",
+        description: "OpenAI, Claude, custom LLMs in your applications",
+      },
+      {
+        icon: Workflow,
+        title: "Review controls",
+        description: "Show the original message and flag uncertain matches",
+      },
+    ],
+    techStack: [
       "Python",
-      "PostgreSQL",
-      "AWS",
-      "Docker",
+      "TensorFlow",
+      "PyTorch",
+      "OpenAI",
+      "LangChain",
+      "Pinecone",
+      "Hugging Face",
+      "AWS SageMaker",
     ],
   },
   {
@@ -65,7 +102,7 @@ const services = [
     icon: Workflow,
     title: "CRM & Automation",
     description:
-      "Eliminate manual work and connect your tools. We design and implement automation workflows that save time, reduce errors, and let your team focus on what matters.",
+      "Stop copying the same updates into separate tools. We connect forms, inboxes and reporting systems to the right CRM records and give each request an owner.",
     features: [
       {
         icon: Zap,
@@ -100,79 +137,42 @@ const services = [
     ],
   },
   {
-    id: "ai",
-    icon: Brain,
-    title: "AI/ML Solutions",
+    id: "development",
+    icon: Code2,
+    title: "Custom software development",
     description:
-      "Harness the power of artificial intelligence. We build custom models, integrate AI capabilities, and create intelligent systems that learn and improve.",
+      "If your team runs on a spreadsheet that everyone edits, we can turn it into an application with role-based access, a record of changes and the integrations you need.",
     features: [
       {
-        icon: Bot,
-        title: "Custom AI Models",
-        description: "Tailored ML solutions for your specific use case",
+        icon: Server,
+        title: "Web Applications",
+        description: "React, Next.js, Vue — responsive, performant web apps",
       },
       {
-        icon: LineChart,
-        title: "Data Analytics",
-        description: "Turn raw data into actionable business insights",
+        icon: Smartphone,
+        title: "Mobile Development",
+        description: "React Native and native iOS/Android solutions",
       },
       {
-        icon: Zap,
-        title: "AI Integration",
-        description: "OpenAI, Claude, custom LLMs in your applications",
-      },
-      {
-        icon: Workflow,
-        title: "Intelligent Automation",
-        description: "AI-powered workflows that adapt and optimize",
-      },
-    ],
-    techStack: [
-      "Python",
-      "TensorFlow",
-      "PyTorch",
-      "OpenAI",
-      "LangChain",
-      "Pinecone",
-      "Hugging Face",
-      "AWS SageMaker",
-    ],
-  },
-  {
-    id: "consulting",
-    icon: Lightbulb,
-    title: "Tech Consulting",
-    description:
-      "Need expert guidance? We help you make the right technology decisions — from architecture reviews to scaling strategies and team augmentation.",
-    features: [
-      {
-        icon: Shield,
-        title: "Architecture Review",
-        description: "Audit your stack and identify improvements",
+        icon: Database,
+        title: "Backend & APIs",
+        description: "Node.js, Python, PostgreSQL — secure, scalable backends",
       },
       {
         icon: GitBranch,
-        title: "Tech Strategy",
-        description: "Roadmap planning and technology selection",
-      },
-      {
-        icon: Users,
-        title: "Team Augmentation",
-        description: "Skilled developers to extend your team",
-      },
-      {
-        icon: LineChart,
-        title: "Scaling Guidance",
-        description: "Prepare your infrastructure for growth",
+        title: "DevOps & CI/CD",
+        description: "Automated deployments, monitoring, and infrastructure",
       },
     ],
     techStack: [
-      "Architecture",
-      "Cloud Strategy",
-      "Security",
-      "Performance",
-      "Scalability",
-      "Best Practices",
+      "React",
+      "Next.js",
+      "TypeScript",
+      "Node.js",
+      "Python",
+      "PostgreSQL",
+      "AWS",
+      "Docker",
     ],
   },
 ];

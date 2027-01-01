@@ -8,15 +8,15 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "The Alpha Labs | Custom software. Built to scale.",
+    default: "The Alpha Labs | AI consulting, automation and custom software",
     template: "%s | The Alpha Labs",
   },
-  description: "We build digital products, AI workflows and connected systems.",
+  description: "We help growing teams automate repetitive work with AI, connect their tools and build custom software.",
   keywords: [
     "software development",
-    "tech consulting",
+    "AI consulting",
     "CRM automation",
-    "AI solutions",
+    "AI implementation",
     "full-stack development",
     "web development",
     "mobile apps",
@@ -29,16 +29,16 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteUrl,
     siteName: "The Alpha Labs",
-    title: "The Alpha Labs | Custom software. Built to scale.",
+    title: "The Alpha Labs | AI consulting, automation and custom software",
     description:
-      "We build digital products, AI workflows and connected systems.",
+      "We help growing teams automate repetitive work with AI, connect their tools and build custom software.",
     images: [ogImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: "The Alpha Labs | Custom software. Built to scale.",
+    title: "The Alpha Labs | AI consulting, automation and custom software",
     description:
-      "We build digital products, AI workflows and connected systems.",
+      "We help growing teams automate repetitive work with AI, connect their tools and build custom software.",
     images: [ogImage],
   },
   robots: {

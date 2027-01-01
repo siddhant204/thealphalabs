@@ -1,6 +1,6 @@
 import { FleetPreview } from "@/components/sections/FleetPreview";
 import Link from "next/link";
-import { MonitorSmartphone, Workflow, Link2, Gauge } from "lucide-react";
+import { Lightbulb, Workflow, MonitorSmartphone } from "lucide-react";
 import {
   HeroStudio,
   TechMarquee,
@@ -9,47 +9,41 @@ import {
 import { CTA } from "@/components/sections/CTA";
 const services = [
   [
-    "Web & mobile products",
-    "Give customers a self-service portal, launch a mobile app or replace an internal spreadsheet with a tool designed around your team.",
-    "/services#development",
-    "Explore development",
-  ],
-  [
-    "AI & workflow automation",
-    "Turn emails and documents into structured tasks. AI extracts details, flags uncertain matches and asks the right person to review sensitive changes.",
-    "#demo",
-    "Try the workflow demo",
-  ],
-  [
-    "CRM & system integrations",
-    "Connect your CRM to your inbox, forms and reporting tools. Keep records in sync and give each incoming request an owner.",
-    "/services#automation",
-    "Explore integrations",
-  ],
-  [
-    "Engineering strategy & scaling",
-    "Review infrastructure, performance and maintainability, then plan improvements around your most important releases.",
+    "AI consulting",
+    "Show us a task your team repeats. We map the steps, estimate the cost and identify where AI, a simple rule or a change to your current tools could help.",
     "/services#consulting",
-    "Explore consulting",
+    "Explore a workflow review",
+  ],
+  [
+    "AI implementation",
+    "Turn instructions from emails, chat and documents into suggested updates in your CRM. Flag uncertain matches for a person to check.",
+    "/services#ai",
+    "Explore an AI pilot",
+  ],
+  [
+    "Custom software development",
+    "When a spreadsheet starts running the business, we turn it into a web or mobile app with clear permissions and a history of changes.",
+    "/services#development",
+    "Explore custom builds",
   ],
 ];
-const serviceIcons = [MonitorSmartphone, Workflow, Link2, Gauge];
+const serviceIcons = [Lightbulb, Workflow, MonitorSmartphone];
 const steps = [
   [
-    "Free project review",
-    "Tell us about your goals, tools and constraints. We’ll identify a practical first step.",
+    "Walk us through a task",
+    "In a free 20-minute review, tell us where a request stalled or someone had to enter the same details twice.",
   ],
   [
-    "Agree on scope and cost",
-    "Define deliverables, timeline and cost before work begins.",
+    "Pick one change",
+    "Agree on a goal, a scope and a price. If your current software already solves the problem, we’ll show you how.",
   ],
   [
-    "Build and test together",
-    "Review a working version with your team and test the workflow in context.",
+    "Test it for 14 days",
+    "In a paid pilot, connect one source to one tracker. Compare handling time and corrections with the original process.",
   ],
   [
-    "Launch and hand over",
-    "Get the code, documentation and a walkthrough, with ongoing support as needed.",
+    "Decide what to roll out",
+    "Review the results together. We hand over code, documentation and a walkthrough, with ongoing support available.",
   ],
 ];
 const questions = [
@@ -63,7 +57,7 @@ const questions = [
   ],
   [
     "How much will the project cost?",
-    "The first review is free. We’ll quote for a defined scope after reviewing the systems and goals involved.",
+    "The review is free. We quote the pilot, software fees, rollout and optional support separately before you commit.",
   ],
   [
     "Does every project need AI?",
@@ -78,7 +72,27 @@ export default function Home() {
   return (
     <>
       <HeroStudio />
-      <TechMarquee />
+      <section className="handoff-story">
+        <div className="studio-wrap studio-split studio-section">
+          <div>
+            <p className="studio-kicker">The everyday problem</p>
+            <h2>
+              One change.<br />How many updates<span>?</span>
+            </h2>
+          </div>
+          <div>
+            <p className="studio-lead">
+              A brand moves a launch by four days. Someone has to find the brief,
+              update the tracker and make sure the creator has the new date.
+            </p>
+            <p className="studio-muted mt-4">
+              With one campaign, that takes a few minutes. With fifty, keeping
+              everyone in sync becomes a job of its own.
+            </p>
+          </div>
+        </div>
+      </section>
+      <WorkflowDemo />
       <section
         id="services"
         className="studio-section studio-wrap studio-split home-services"
@@ -86,10 +100,10 @@ export default function Home() {
         <div className="home-section-heading">
           <p className="studio-kicker">Services</p>
           <h2>
-            What we build<span>.</span>
+            Where does the work pile up<span>?</span>
           </h2>
           <p className="studio-muted">
-            Engineering for digital products and the systems behind them.
+            Start with the task that takes your team away from customers.
           </p>
         </div>
         <div className="studio-rows service-rows">
@@ -112,17 +126,16 @@ export default function Home() {
           })}
         </div>
       </section>
-      <WorkflowDemo />
       <section className="studio-wrap studio-section home-work" id="work">
         <div className="home-section-heading work-heading">
           <div>
-            <p className="studio-kicker">Our products</p>
+            <p className="studio-kicker">Our work</p>
             <h2>
-              Built for real businesses<span>.</span>
+              What did that trip actually earn<span>?</span>
             </h2>
           </div>
           <Link href="/work" className="studio-button outline">
-            Our work
+            See our work
           </Link>
         </div>
         <article className="home-fleet-card">
@@ -132,11 +145,12 @@ export default function Home() {
               Fleet Manager<span>.</span>
             </h3>
             <p>
-              Fleet management software for Indian transport agencies. Track
-              driver advances, vehicle profits and vendor margins in one place.
+              The answer can be spread across fuel slips, toll records and
+              driver payments. Fleet Manager brings those numbers together
+              for Indian transport agencies, vehicle by vehicle.
             </p>
-            <Link href="/products" className="studio-button primary">
-              Explore Fleet Manager
+            <Link href="/work#fleet" className="studio-button primary">
+              Try a sample calculation
             </Link>
           </div>
           <div className="fleet-visual">
@@ -144,6 +158,7 @@ export default function Home() {
           </div>
         </article>
       </section>
+      <TechMarquee />
       <section
         id="process"
         className="studio-wrap studio-section home-process studio-divider"
@@ -158,7 +173,7 @@ export default function Home() {
             </h2>
           </div>
           <p className="studio-muted">
-            A clear path from the first conversation to a working release.
+            Test one workflow before committing to a wider rollout.
           </p>
         </div>
         <ol className="process-grid">

@@ -6,7 +6,7 @@ import { CTA } from "@/components/sections/CTA";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Full-stack development, CRM automation, AI/ML solutions, and tech consulting. Explore our comprehensive range of technology services.",
+    "Explore AI consulting, a 14-day implementation pilot, CRM integrations and custom software development.",
 };
 
 export default function ServicesPage() {
